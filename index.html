@@ -3,36 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>TikClip Editor</title>
+    <title>Carousel Creator Pro | Instagram & TikTok Content Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@400;500;700&display=swap');
-        
         :root {
-            --primary: #00f2ea;
-            --secondary: #ff0050;
-            --bg: #0a0a0f;
-            --surface: #151520;
-            --text: #ffffff;
-            --text-dim: #8b8b9a;
-            --accent: #7b2cbf;
+            --electric-blue: #00D9FF;
+            --neon-pink: #FF006E;
+            --deep-purple: #8338EC;
+            --midnight: #0A0E27;
+            --dark-gray: #1A1D35;
+            --light-gray: #E5E7EB;
+            --white: #FFFFFF;
+            --accent-yellow: #FFD60A;
+            --success: #00D4AA;
         }
-        
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
             -webkit-tap-highlight-color: transparent;
         }
-        
+
         body {
-            font-family: 'DM Sans', sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            background: var(--midnight);
+            color: var(--light-gray);
             overflow-x: hidden;
             min-height: 100vh;
-            position: relative;
         }
-        
+
         /* Animated background */
         body::before {
             content: '';
@@ -42,290 +44,339 @@
             right: 0;
             bottom: 0;
             background: 
-                radial-gradient(circle at 20% 80%, rgba(123, 44, 191, 0.15) 0%, transparent 50%),
-                radial-gradient(circle at 80% 20%, rgba(0, 242, 234, 0.1) 0%, transparent 50%),
-                radial-gradient(circle at 40% 40%, rgba(255, 0, 80, 0.08) 0%, transparent 50%);
+                radial-gradient(circle at 20% 20%, rgba(0, 217, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 0, 110, 0.08) 0%, transparent 50%);
+            animation: gradientShift 15s ease infinite;
             pointer-events: none;
             z-index: 0;
         }
-        
-        .container {
-            position: relative;
-            z-index: 1;
-            max-width: 480px;
-            margin: 0 auto;
-            padding: 0;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
+
+        @keyframes gradientShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
         }
-        
+
         /* Header */
         header {
-            padding: 20px 24px;
-            background: linear-gradient(180deg, rgba(10, 10, 15, 0.95) 0%, rgba(10, 10, 15, 0.7) 100%);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             position: sticky;
             top: 0;
-            z-index: 100;
+            background: rgba(10, 14, 39, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 217, 255, 0.2);
+            z-index: 1000;
+            animation: slideDown 0.6s ease-out;
         }
-        
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
         .logo {
             font-family: 'Syne', sans-serif;
-            font-size: 28px;
+            font-size: clamp(1.5rem, 4vw, 2rem);
             font-weight: 800;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            background: linear-gradient(135deg, var(--electric-blue) 0%, var(--neon-pink) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            letter-spacing: -0.5px;
+            letter-spacing: -1px;
         }
-        
-        /* Main content */
-        main {
-            flex: 1;
-            padding: 24px;
+
+        .header-actions {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
         }
-        
-        /* Upload section */
-        .upload-zone {
-            background: var(--surface);
-            border: 2px dashed rgba(0, 242, 234, 0.3);
-            border-radius: 24px;
-            padding: 48px 24px;
-            text-align: center;
-            margin-bottom: 24px;
+
+        .btn {
+            padding: 0.65rem 1.2rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .upload-zone::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(0, 242, 234, 0.1) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-        
-        .upload-zone:hover::before {
-            opacity: 1;
-        }
-        
-        .upload-zone:hover {
-            border-color: var(--primary);
-            transform: translateY(-2px);
-        }
-        
-        .upload-icon {
-            width: 64px;
-            height: 64px;
-            margin: 0 auto 16px;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-radius: 16px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            animation: float 3s ease-in-out infinite;
+            gap: 0.5rem;
+            white-space: nowrap;
         }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-10px); }
-        }
-        
-        .upload-title {
-            font-family: 'Syne', sans-serif;
-            font-size: 20px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-        
-        .upload-subtitle {
-            color: var(--text-dim);
-            font-size: 14px;
-        }
-        
-        #videoInput {
-            display: none;
-        }
-        
-        /* Video preview */
-        .video-container {
-            display: none;
-            background: var(--surface);
-            border-radius: 24px;
-            overflow: hidden;
-            margin-bottom: 24px;
-            position: relative;
-        }
-        
-        .video-container.active {
-            display: block;
-            animation: slideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        @keyframes slideIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        
-        #videoPreview {
-            width: 100%;
-            display: block;
-            background: #000;
-        }
-        
-        .canvas-container {
-            position: relative;
-            background: #000;
-        }
-        
-        #canvas {
-            width: 100%;
-            display: block;
-        }
-        
-        .text-overlay {
-            position: absolute;
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--neon-pink) 0%, var(--deep-purple) 100%);
             color: white;
-            font-family: 'Syne', sans-serif;
-            font-weight: 800;
-            text-align: center;
-            pointer-events: none;
-            text-shadow: 
-                0 0 10px rgba(0, 0, 0, 0.8),
-                0 0 20px rgba(0, 0, 0, 0.6),
-                2px 2px 4px rgba(0, 0, 0, 0.9);
-            letter-spacing: -0.5px;
-            z-index: 10;
+            box-shadow: 0 4px 15px rgba(255, 0, 110, 0.3);
         }
-        
-        /* Controls */
-        .controls {
-            background: var(--surface);
-            border-radius: 20px;
-            padding: 20px;
-            margin-bottom: 16px;
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 0, 110, 0.4);
         }
-        
-        .control-group {
-            margin-bottom: 20px;
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light-gray);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
-        
-        .control-group:last-child {
-            margin-bottom: 0;
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--electric-blue);
         }
-        
-        .control-label {
-            font-family: 'Syne', sans-serif;
-            font-size: 14px;
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Tab Navigation */
+        .tab-nav {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            padding-bottom: 0.5rem;
+        }
+
+        .tab-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: var(--light-gray);
             font-weight: 600;
-            margin-bottom: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            white-space: nowrap;
+            font-size: 0.9rem;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--electric-blue) 0%, var(--deep-purple) 100%);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 217, 255, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Grid Layout */
+        .workspace {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 1024px) {
+            .workspace {
+                grid-template-columns: 380px 1fr;
+            }
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: rgba(26, 29, 53, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1.5rem;
+            height: fit-content;
+        }
+
+        @media (min-width: 1024px) {
+            .sidebar {
+                position: sticky;
+                top: 100px;
+            }
+        }
+
+        .control-section {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .control-section:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--electric-blue);
+            text-transform: uppercase;
+            letter-spacing: 1px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 0.5rem;
         }
-        
-        .control-icon {
-            font-size: 18px;
+
+        /* Template Grid */
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
         }
-        
-        /* Timeline */
-        .timeline {
-            position: relative;
-            height: 60px;
-            background: rgba(0, 0, 0, 0.3);
+
+        .template-card {
+            aspect-ratio: 1;
             border-radius: 12px;
-            margin-bottom: 12px;
-            overflow: hidden;
-        }
-        
-        .timeline-track {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: linear-gradient(90deg, 
-                var(--primary) 0%, 
-                var(--accent) 50%, 
-                var(--secondary) 100%);
-            opacity: 0.2;
-        }
-        
-        .timeline-handles {
+            cursor: pointer;
+            transition: all 0.3s;
             position: relative;
-            height: 100%;
+            overflow: hidden;
+            border: 2px solid transparent;
         }
-        
-        .trim-handle {
+
+        .template-card:hover {
+            transform: scale(1.05);
+            border-color: var(--electric-blue);
+        }
+
+        .template-card.active {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 0 4px rgba(255, 0, 110, 0.2);
+        }
+
+        .template-label {
             position: absolute;
-            top: 0;
-            width: 4px;
-            height: 100%;
-            background: var(--primary);
-            cursor: ew-resize;
-            z-index: 10;
-            box-shadow: 0 0 10px rgba(0, 242, 234, 0.5);
-        }
-        
-        .trim-handle::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 32px;
-            height: 32px;
-            background: var(--primary);
-            border-radius: 50%;
-            opacity: 0.3;
-        }
-        
-        .trim-handle.start {
+            bottom: 0;
             left: 0;
-        }
-        
-        .trim-handle.end {
             right: 0;
+            padding: 0.5rem;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
-        
-        .playhead {
-            position: absolute;
-            top: 0;
-            width: 2px;
-            height: 100%;
-            background: var(--text);
-            z-index: 5;
-            pointer-events: none;
+
+        /* Form Controls */
+        .input-group {
+            margin-bottom: 1rem;
         }
-        
-        .playhead::before {
-            content: '';
-            position: absolute;
-            top: -6px;
-            left: -5px;
-            width: 12px;
-            height: 12px;
-            background: var(--text);
-            border-radius: 50%;
+
+        .input-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--light-gray);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
-        
+
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: var(--white);
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--electric-blue);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        /* Color Picker */
+        .color-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .color-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        input[type="color"] {
+            width: 50px;
+            height: 50px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: none;
+        }
+
+        input[type="color"]::-webkit-color-swatch-wrapper {
+            padding: 0;
+        }
+
+        input[type="color"]::-webkit-color-swatch {
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+        }
+
         /* Slider */
+        .slider-group {
+            margin-bottom: 1rem;
+        }
+
+        .slider-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--light-gray);
+            text-transform: uppercase;
+        }
+
         input[type="range"] {
             width: 100%;
             height: 6px;
@@ -334,677 +385,1285 @@
             outline: none;
             -webkit-appearance: none;
         }
-        
+
         input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            width: 20px;
-            height: 20px;
+            appearance: none;
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
+            background: linear-gradient(135deg, var(--electric-blue), var(--neon-pink));
             cursor: pointer;
-            box-shadow: 0 2px 8px rgba(0, 242, 234, 0.4);
+            box-shadow: 0 2px 8px rgba(0, 217, 255, 0.4);
         }
-        
+
         input[type="range"]::-moz-range-thumb {
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--primary), var(--accent));
+            background: linear-gradient(135deg, var(--electric-blue), var(--neon-pink));
             cursor: pointer;
             border: none;
-            box-shadow: 0 2px 8px rgba(0, 242, 234, 0.4);
         }
-        
-        /* Input fields */
-        input[type="text"], input[type="number"] {
-            width: 100%;
-            padding: 14px 16px;
-            background: rgba(0, 0, 0, 0.3);
+
+        /* Canvas Area */
+        .canvas-area {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .canvas-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: rgba(26, 29, 53, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            color: var(--text);
-            font-size: 15px;
-            font-family: 'DM Sans', sans-serif;
-            transition: all 0.3s;
         }
-        
-        input[type="text"]:focus, input[type="number"]:focus {
-            outline: none;
-            border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(0, 242, 234, 0.1);
+
+        .slides-count {
+            font-size: 0.9rem;
+            color: var(--light-gray);
+            font-weight: 600;
         }
-        
-        /* Filter buttons */
-        .filter-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
+
+        .slides-count span {
+            color: var(--electric-blue);
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-family: 'Bebas Neue', sans-serif;
         }
-        
-        .filter-btn {
-            padding: 16px 12px;
+
+        .format-selector {
+            display: flex;
+            gap: 0.5rem;
             background: rgba(0, 0, 0, 0.3);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 12px;
-            color: var(--text);
-            font-size: 13px;
+            padding: 0.35rem;
+            border-radius: 10px;
+            flex-wrap: wrap;
+        }
+
+        .format-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: none;
+            color: var(--light-gray);
+            font-size: 0.75rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            font-family: 'DM Sans', sans-serif;
+            border-radius: 8px;
+            transition: all 0.3s;
+            white-space: nowrap;
         }
-        
-        .filter-btn:hover {
-            transform: translateY(-2px);
-            border-color: var(--primary);
+
+        .format-btn.active {
+            background: linear-gradient(135deg, var(--electric-blue), var(--neon-pink));
+            color: white;
         }
-        
-        .filter-btn.active {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            border-color: transparent;
-            box-shadow: 0 4px 12px rgba(0, 242, 234, 0.3);
+
+        .canvas-container {
+            background: rgba(26, 29, 53, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
         }
-        
-        /* Action buttons */
-        .action-buttons {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-bottom: 24px;
+
+        .canvas-wrapper {
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            overflow: hidden;
+            max-width: 100%;
         }
-        
-        .btn {
-            padding: 16px 24px;
-            border: none;
+
+        #canvas {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        /* Slides Preview */
+        .slides-preview {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding: 1.25rem;
+            background: rgba(26, 29, 53, 0.6);
+            backdrop-filter: blur(20px);
             border-radius: 16px;
-            font-size: 15px;
-            font-weight: 700;
-            font-family: 'Syne', sans-serif;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .slides-preview::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .slides-preview::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        .slides-preview::-webkit-scrollbar-thumb {
+            background: var(--electric-blue);
+            border-radius: 4px;
+        }
+
+        .slide-thumb {
+            min-width: 100px;
+            aspect-ratio: 1;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 12px;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.3s;
+            border: 3px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-thumb:hover {
+            transform: scale(1.05);
+            border-color: var(--electric-blue);
+        }
+
+        .slide-thumb.active {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 0 4px rgba(255, 0, 110, 0.2);
+        }
+
+        .slide-thumb canvas {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .slide-number {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 0.5rem;
+            left: 0.5rem;
+            background: rgba(255, 0, 110, 0.9);
+            color: white;
+            border: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 0.9rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .slide-thumb:hover .delete-btn {
+            display: flex;
+        }
+
+        .delete-btn:hover {
+            background: var(--neon-pink);
+            transform: scale(1.1);
+        }
+
+        .add-slide-btn {
+            min-width: 100px;
+            aspect-ratio: 1;
+            background: rgba(0, 217, 255, 0.1);
+            border: 2px dashed var(--electric-blue);
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .add-slide-btn:hover {
+            background: rgba(0, 217, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .add-slide-btn .icon {
+            font-size: 2rem;
+        }
+
+        .add-slide-btn .text {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--electric-blue);
+        }
+
+        /* Action Buttons */
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .action-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .btn-large {
+            padding: 1rem;
+            font-size: 0.9rem;
+            font-weight: 700;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 0.5rem;
         }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: var(--bg);
-            box-shadow: 0 4px 16px rgba(0, 242, 234, 0.3);
+
+        .btn-export {
+            background: linear-gradient(135deg, var(--success) 0%, #00a896 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 212, 170, 0.3);
         }
-        
-        .btn-primary:hover {
+
+        .btn-export:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(0, 242, 234, 0.4);
+            box-shadow: 0 6px 20px rgba(0, 212, 170, 0.4);
         }
-        
-        .btn-secondary {
-            background: var(--surface);
-            color: var(--text);
+
+        /* Caption Generator */
+        .caption-output {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 10px;
             border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 1rem;
+            white-space: pre-wrap;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            max-height: 300px;
+            overflow-y: auto;
         }
-        
-        .btn-secondary:hover {
-            background: rgba(255, 255, 255, 0.05);
+
+        /* Hashtag Generator */
+        .hashtag-categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hashtag-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid var(--electric-blue);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .hashtag-tag.active {
+            background: var(--electric-blue);
+            color: var(--midnight);
+        }
+
+        .hashtag-output {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1rem;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.85rem;
+            line-height: 1.8;
+        }
+
+        /* Content Ideas */
+        .idea-card {
+            background: rgba(26, 29, 53, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: all 0.3s;
+        }
+
+        .idea-card:hover {
+            border-color: var(--electric-blue);
             transform: translateY(-2px);
         }
-        
-        .btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none !important;
+
+        .idea-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--electric-blue);
+            margin-bottom: 0.75rem;
         }
-        
-        /* Loading state */
-        .loading {
+
+        .idea-description {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .use-idea-btn {
+            background: rgba(0, 217, 255, 0.1);
+            color: var(--electric-blue);
+            border: 1px solid var(--electric-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .use-idea-btn:hover {
+            background: var(--electric-blue);
+            color: var(--midnight);
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 14, 39, 0.95);
             display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            backdrop-filter: blur(10px);
+        }
+
+        .loading-overlay.active {
+            display: flex;
+        }
+
+        .loading-content {
             text-align: center;
-            padding: 24px;
-            color: var(--text-dim);
         }
-        
-        .loading.active {
-            display: block;
-        }
-        
+
         .spinner {
-            width: 40px;
-            height: 40px;
-            margin: 0 auto 12px;
-            border: 3px solid rgba(255, 255, 255, 0.1);
-            border-top-color: var(--primary);
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--electric-blue);
             border-radius: 50%;
             animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
         }
-        
+
         @keyframes spin {
             to { transform: rotate(360deg); }
         }
-        
-        /* Value display */
-        .value-display {
-            display: inline-block;
-            min-width: 40px;
-            padding: 4px 8px;
-            background: rgba(0, 242, 234, 0.1);
-            border-radius: 6px;
-            font-size: 13px;
+
+        .loading-text {
+            font-size: 1.1rem;
             font-weight: 600;
-            color: var(--primary);
+            color: var(--light-gray);
+        }
+
+        /* Font Preview */
+        .font-grid {
+            display: grid;
+            gap: 0.5rem;
+        }
+
+        .font-option {
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
             text-align: center;
+            font-size: 1rem;
         }
-        
-        /* Info notice */
-        .info-notice {
-            background: rgba(0, 242, 234, 0.05);
-            border: 1px solid rgba(0, 242, 234, 0.2);
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 24px;
-            font-size: 13px;
-            color: var(--text-dim);
-            line-height: 1.6;
+
+        .font-option:hover {
+            background: rgba(255, 255, 255, 0.08);
         }
-        
-        .info-notice strong {
-            color: var(--primary);
+
+        .font-option.active {
+            background: linear-gradient(135deg, var(--electric-blue) 0%, var(--neon-pink) 100%);
+            border-color: transparent;
+        }
+
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .canvas-container {
+                padding: 1rem;
+            }
+
+            .template-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .header-actions .btn span {
+                display: none;
+            }
+
+            .slide-thumb {
+                min-width: 80px;
+            }
+
+            .add-slide-btn {
+                min-width: 80px;
+            }
+        }
+
+        /* Copy Button */
+        .copy-btn {
+            background: rgba(0, 217, 255, 0.1);
+            color: var(--electric-blue);
+            border: 1px solid var(--electric-blue);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
             font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 0.75rem;
+        }
+
+        .copy-btn:hover {
+            background: var(--electric-blue);
+            color: var(--midnight);
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        /* Sticker/Emoji Picker */
+        .emoji-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.5rem;
+            margin-top: 0.75rem;
+        }
+
+        .emoji-btn {
+            aspect-ratio: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .emoji-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(1.1);
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <div class="logo">TikClip</div>
-        </header>
-        
-        <main>
-            <div class="info-notice">
-                <strong>📱 Pro Tip:</strong> Upload your TikTok videos directly from your camera roll for the best editing experience!
-            </div>
-            
-            <div class="upload-zone" id="uploadZone">
-                <div class="upload-icon">📹</div>
-                <div class="upload-title">Upload Your Video</div>
-                <div class="upload-subtitle">Tap to select a video from your device</div>
-                <input type="file" id="videoInput" accept="video/*">
-            </div>
-            
-            <div class="video-container" id="videoContainer">
-                <div class="canvas-container">
-                    <canvas id="canvas"></canvas>
-                    <div class="text-overlay" id="textOverlay"></div>
-                </div>
-            </div>
-            
-            <div class="controls" id="controls" style="display: none;">
-                <!-- Timeline -->
-                <div class="control-group">
-                    <div class="control-label">
-                        <span class="control-icon">✂️</span>
-                        <span>Trim Video</span>
-                    </div>
-                    <div class="timeline" id="timeline">
-                        <div class="timeline-track"></div>
-                        <div class="timeline-handles">
-                            <div class="trim-handle start" id="trimStart"></div>
-                            <div class="playhead" id="playhead"></div>
-                            <div class="trim-handle end" id="trimEnd"></div>
-                        </div>
-                    </div>
-                    <div class="action-buttons">
-                        <button class="btn btn-secondary" id="playPauseBtn">▶️ Play</button>
-                        <button class="btn btn-secondary" id="resetBtn">🔄 Reset</button>
-                    </div>
-                </div>
-                
-                <!-- Text overlay -->
-                <div class="control-group">
-                    <div class="control-label">
-                        <span class="control-icon">💬</span>
-                        <span>Add Text</span>
-                    </div>
-                    <input type="text" id="textInput" placeholder="Enter your text here...">
-                    <div style="margin-top: 12px;">
-                        <div class="control-label" style="margin-bottom: 8px;">
-                            <span>Size</span>
-                            <span class="value-display" id="textSizeValue">32px</span>
-                        </div>
-                        <input type="range" id="textSize" min="16" max="64" value="32">
-                    </div>
-                </div>
-                
-                <!-- Speed control -->
-                <div class="control-group">
-                    <div class="control-label">
-                        <span class="control-icon">⚡</span>
-                        <span>Playback Speed</span>
-                        <span class="value-display" id="speedValue">1.0x</span>
-                    </div>
-                    <input type="range" id="speedControl" min="0.5" max="2" step="0.1" value="1">
-                </div>
-                
-                <!-- Filters -->
-                <div class="control-group">
-                    <div class="control-label">
-                        <span class="control-icon">🎨</span>
-                        <span>Filters</span>
-                    </div>
-                    <div class="filter-grid">
-                        <button class="filter-btn active" data-filter="none">Original</button>
-                        <button class="filter-btn" data-filter="grayscale">B&W</button>
-                        <button class="filter-btn" data-filter="sepia">Vintage</button>
-                        <button class="filter-btn" data-filter="invert">Invert</button>
-                        <button class="filter-btn" data-filter="contrast">High Contrast</button>
-                        <button class="filter-btn" data-filter="saturate">Vibrant</button>
-                    </div>
-                </div>
-            </div>
-            
-            <div class="action-buttons" id="exportButtons" style="display: none;">
-                <button class="btn btn-primary" id="exportBtn">
-                    <span>💾 Export Video</span>
-                </button>
-                <button class="btn btn-secondary" id="newVideoBtn">
-                    <span>📹 New Video</span>
-                </button>
-            </div>
-            
-            <div class="loading" id="loading">
-                <div class="spinner"></div>
-                <div>Processing your video...</div>
-            </div>
-        </main>
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <div class="loading-text">Creating your content...</div>
+        </div>
     </div>
-    
-    <video id="videoPreview" style="display: none;"></video>
-    
+
+    <header>
+        <div class="header-content">
+            <div class="logo">CAROUSEL PRO</div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" onclick="resetAll()">
+                    <span>🔄</span> <span>Reset</span>
+                </button>
+                <button class="btn btn-primary" onclick="exportAllSlides()">
+                    <span>📦</span> <span>Export All</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Tab Navigation -->
+        <div class="tab-nav">
+            <button class="tab-btn active" onclick="switchTab('carousel')">🎨 Carousel Creator</button>
+            <button class="tab-btn" onclick="switchTab('captions')">✍️ Caption Generator</button>
+            <button class="tab-btn" onclick="switchTab('hashtags')"># Hashtag Bank</button>
+            <button class="tab-btn" onclick="switchTab('ideas')">💡 Content Ideas</button>
+        </div>
+
+        <!-- Carousel Creator Tab -->
+        <div id="carousel-tab" class="tab-content active">
+            <div class="workspace">
+                <!-- Sidebar Controls -->
+                <aside class="sidebar">
+                    <!-- Template Selection -->
+                    <div class="control-section">
+                        <div class="section-title">📐 Template</div>
+                        <div class="template-grid">
+                            <div class="template-card active" data-template="minimal" onclick="selectTemplate('minimal')">
+                                <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); width: 100%; height: 100%;"></div>
+                                <div class="template-label">Minimal</div>
+                            </div>
+                            <div class="template-card" data-template="bold" onclick="selectTemplate('bold')">
+                                <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); width: 100%; height: 100%;"></div>
+                                <div class="template-label">Bold</div>
+                            </div>
+                            <div class="template-card" data-template="gradient" onclick="selectTemplate('gradient')">
+                                <div style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); width: 100%; height: 100%;"></div>
+                                <div class="template-label">Gradient</div>
+                            </div>
+                            <div class="template-card" data-template="split" onclick="selectTemplate('split')">
+                                <div style="background: linear-gradient(90deg, #fa709a 0%, #fee140 100%); width: 100%; height: 100%;"></div>
+                                <div class="template-label">Split</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="control-section">
+                        <div class="section-title">✍️ Content</div>
+                        <div class="input-group">
+                            <label class="input-label">Headline</label>
+                            <input type="text" id="headlineText" placeholder="Your headline..." oninput="updateCanvas()">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Body Text</label>
+                            <textarea id="bodyText" placeholder="Your message..." oninput="updateCanvas()"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Emoji/Stickers -->
+                    <div class="control-section">
+                        <div class="section-title">😊 Add Emoji</div>
+                        <div class="emoji-grid">
+                            <button class="emoji-btn" onclick="addEmoji('❤️')">❤️</button>
+                            <button class="emoji-btn" onclick="addEmoji('✨')">✨</button>
+                            <button class="emoji-btn" onclick="addEmoji('🔥')">🔥</button>
+                            <button class="emoji-btn" onclick="addEmoji('💯')">💯</button>
+                            <button class="emoji-btn" onclick="addEmoji('👀')">👀</button>
+                            <button class="emoji-btn" onclick="addEmoji('💪')">💪</button>
+                            <button class="emoji-btn" onclick="addEmoji('🚀')">🚀</button>
+                            <button class="emoji-btn" onclick="addEmoji('💎')">💎</button>
+                            <button class="emoji-btn" onclick="addEmoji('⚡')">⚡</button>
+                            <button class="emoji-btn" onclick="addEmoji('🎯')">🎯</button>
+                            <button class="emoji-btn" onclick="addEmoji('💕')">💕</button>
+                            <button class="emoji-btn" onclick="addEmoji('🌟')">🌟</button>
+                        </div>
+                    </div>
+
+                    <!-- Colors -->
+                    <div class="control-section">
+                        <div class="section-title">🎨 Colors</div>
+                        <div class="color-grid">
+                            <div>
+                                <label class="input-label">Background</label>
+                                <div class="color-input-wrapper">
+                                    <input type="color" id="bgColor" value="#FF006E" oninput="updateCanvas()">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="input-label">Text</label>
+                                <div class="color-input-wrapper">
+                                    <input type="color" id="textColor" value="#ffffff" oninput="updateCanvas()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Font -->
+                    <div class="control-section">
+                        <div class="section-title">🔤 Font</div>
+                        <div class="font-grid">
+                            <div class="font-option active" data-font="Syne" style="font-family: 'Syne';" onclick="selectFont('Syne')">
+                                Syne Bold
+                            </div>
+                            <div class="font-option" data-font="Bebas Neue" style="font-family: 'Bebas Neue';" onclick="selectFont('Bebas Neue')">
+                                Bebas Neue
+                            </div>
+                            <div class="font-option" data-font="Outfit" style="font-family: 'Outfit';" onclick="selectFont('Outfit')">
+                                Outfit
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sizing -->
+                    <div class="control-section">
+                        <div class="section-title">📏 Size</div>
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Headline</span>
+                                <span id="headlineSizeValue">72px</span>
+                            </div>
+                            <input type="range" id="headlineSize" min="32" max="140" value="72" oninput="updateCanvas()">
+                        </div>
+                        <div class="slider-group">
+                            <div class="slider-label">
+                                <span>Body</span>
+                                <span id="bodySizeValue">36px</span>
+                            </div>
+                            <input type="range" id="bodySize" min="16" max="72" value="36" oninput="updateCanvas()">
+                        </div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="control-section">
+                        <div class="action-grid">
+                            <button class="btn btn-large btn-primary" onclick="addSlide()">
+                                <span>➕</span> Add Slide
+                            </button>
+                            <button class="btn btn-large btn-export" onclick="exportCurrentSlide()">
+                                <span>💾</span> Save
+                            </button>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Canvas Area -->
+                <div class="canvas-area">
+                    <!-- Canvas Header -->
+                    <div class="canvas-header">
+                        <div class="slides-count">
+                            Slides: <span id="slideCount">1</span>
+                        </div>
+                        <div class="format-selector">
+                            <button class="format-btn active" data-format="square" onclick="changeFormat('square')">
+                                Square 1:1
+                            </button>
+                            <button class="format-btn" data-format="story" onclick="changeFormat('story')">
+                                Story 9:16
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Canvas -->
+                    <div class="canvas-container">
+                        <div class="canvas-wrapper">
+                            <canvas id="canvas" width="1080" height="1080"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Slides Preview -->
+                    <div class="slides-preview" id="slidesPreview">
+                        <div class="slide-thumb active" data-slide="0" onclick="selectSlide(0)">
+                            <canvas id="slideCanvas0" width="1080" height="1080"></canvas>
+                            <div class="slide-number">1</div>
+                            <button class="delete-btn" onclick="deleteSlide(0, event)">×</button>
+                        </div>
+                        <div class="add-slide-btn" onclick="addSlide()">
+                            <div class="icon">+</div>
+                            <div class="text">Add Slide</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Caption Generator Tab -->
+        <div id="captions-tab" class="tab-content">
+            <div class="idea-card">
+                <div class="idea-title">Caption Generator</div>
+                <div class="input-group">
+                    <label class="input-label">Topic/Theme</label>
+                    <input type="text" id="captionTopic" placeholder="E.g., relationship advice, signs he's into you...">
+                </div>
+                <div class="input-group">
+                    <label class="input-label">Caption Style</label>
+                    <select id="captionStyle">
+                        <option value="hook">Hook + Value</option>
+                        <option value="story">Story Format</option>
+                        <option value="question">Question Based</option>
+                        <option value="list">List/Tips</option>
+                        <option value="controversial">Controversial Take</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary" onclick="generateCaption()">Generate Caption</button>
+                <div class="caption-output" id="captionOutput" style="display: none;"></div>
+                <button class="copy-btn" id="copyCaptionBtn" style="display: none;" onclick="copyCaption()">📋 Copy Caption</button>
+            </div>
+        </div>
+
+        <!-- Hashtag Bank Tab -->
+        <div id="hashtags-tab" class="tab-content">
+            <div class="idea-card">
+                <div class="idea-title">Hashtag Generator</div>
+                <div class="idea-description">Select categories to generate optimized hashtag sets:</div>
+                <div class="hashtag-categories">
+                    <div class="hashtag-tag active" onclick="toggleHashtagCategory('relationship')">Relationship</div>
+                    <div class="hashtag-tag" onclick="toggleHashtagCategory('dating')">Dating</div>
+                    <div class="hashtag-tag" onclick="toggleHashtagCategory('psychology')">Psychology</div>
+                    <div class="hashtag-tag" onclick="toggleHashtagCategory('feminine')">Feminine Energy</div>
+                    <div class="hashtag-tag" onclick="toggleHashtagCategory('viral')">Viral</div>
+                </div>
+                <button class="btn btn-primary" onclick="generateHashtags()">Generate Hashtags</button>
+                <div class="hashtag-output" id="hashtagOutput"></div>
+                <button class="copy-btn" id="copyHashtagBtn" style="display: none;" onclick="copyHashtags()">📋 Copy Hashtags</button>
+            </div>
+        </div>
+
+        <!-- Content Ideas Tab -->
+        <div id="ideas-tab" class="tab-content">
+            <div class="idea-card">
+                <div class="idea-title">📱 3 Texts That Make Him Obsessed</div>
+                <div class="idea-description">
+                    <strong>Format:</strong> List Format (15-20 sec)<br>
+                    <strong>Hook:</strong> "3 texts that make him OBSESSED 👇"<br>
+                    <strong>Script:</strong> Show 3 specific text examples with psychology behind each
+                </div>
+                <button class="use-idea-btn" onclick="useIdea('3 Texts That Make Him Obsessed', '1. I just saw something that reminded me of you\n2. I\'m proud of you for [specific thing]\n3. You looked good today')">Use This Idea</button>
+            </div>
+
+            <div class="idea-card">
+                <div class="idea-title">💔 POV: He Said He Needs Space</div>
+                <div class="idea-description">
+                    <strong>Format:</strong> Hook-Twist (7-12 sec)<br>
+                    <strong>Hook:</strong> Sad face → "But you know the psychology"<br>
+                    <strong>Twist:</strong> "This is actually a GOOD sign - here's why..."
+                </div>
+                <button class="use-idea-btn" onclick="useIdea('He Said He Needs Space', 'POV: Understanding male psychology')">Use This Idea</button>
+            </div>
+
+            <div class="idea-card">
+                <div class="idea-title">🚨 Unpopular Opinion About Chasing</div>
+                <div class="idea-description">
+                    <strong>Format:</strong> Controversial Take (20-30 sec)<br>
+                    <strong>Hook:</strong> "Unpopular opinion: Chasing him isn't the problem"<br>
+                    <strong>Body:</strong> Not knowing WHEN to chase is the real issue
+                </div>
+                <button class="use-idea-btn" onclick="useIdea('Unpopular Opinion', 'Not knowing WHEN to chase is the problem')">Use This Idea</button>
+            </div>
+
+            <div class="idea-card">
+                <div class="idea-title">📲 Men Will Tell You What They Want</div>
+                <div class="idea-description">
+                    <strong>Format:</strong> Text Receipt (15-25 sec)<br>
+                    <strong>Hook:</strong> Show text message screenshot<br>
+                    <strong>Script:</strong> Translate what he really means + how to respond
+                </div>
+                <button class="use-idea-btn" onclick="useIdea('Text Translation', 'Understanding what he really means')">Use This Idea</button>
+            </div>
+
+            <div class="idea-card">
+                <div class="idea-title">🔟 10 Signs He's Losing Interest</div>
+                <div class="idea-description">
+                    <strong>Format:</strong> Carousel (11 slides)<br>
+                    <strong>Structure:</strong> Cover + 10 signs with solutions + CTA<br>
+                    <strong>Each slide:</strong> Sign + Quick fix
+                </div>
+                <button class="use-idea-btn" onclick="useIdea('10 Signs', '1. Takes hours to text\n2. Stops making plans\n3. Less affection...')">Use This Idea</button>
+            </div>
+        </div>
+    </div>
+
     <script>
-        const uploadZone = document.getElementById('uploadZone');
-        const videoInput = document.getElementById('videoInput');
-        const videoContainer = document.getElementById('videoContainer');
-        const videoPreview = document.getElementById('videoPreview');
+        // State Management
+        let currentSlideIndex = 0;
+        let currentTab = 'carousel';
+        let slides = [{
+            template: 'minimal',
+            headline: 'Your Headline',
+            body: 'Add your message...',
+            bgColor: '#FF006E',
+            textColor: '#ffffff',
+            font: 'Syne',
+            headlineSize: 72,
+            bodySize: 36,
+            format: 'square'
+        }];
+        let currentFormat = 'square';
+        let selectedHashtagCategories = ['relationship'];
+
         const canvas = document.getElementById('canvas');
         const ctx = canvas.getContext('2d');
-        const controls = document.getElementById('controls');
-        const exportButtons = document.getElementById('exportButtons');
-        const loading = document.getElementById('loading');
-        
-        // Timeline elements
-        const timeline = document.getElementById('timeline');
-        const trimStart = document.getElementById('trimStart');
-        const trimEnd = document.getElementById('trimEnd');
-        const playhead = document.getElementById('playhead');
-        const playPauseBtn = document.getElementById('playPauseBtn');
-        const resetBtn = document.getElementById('resetBtn');
-        
-        // Control elements
-        const textInput = document.getElementById('textInput');
-        const textSize = document.getElementById('textSize');
-        const textSizeValue = document.getElementById('textSizeValue');
-        const textOverlay = document.getElementById('textOverlay');
-        const speedControl = document.getElementById('speedControl');
-        const speedValue = document.getElementById('speedValue');
-        const filterBtns = document.querySelectorAll('.filter-btn');
-        const exportBtn = document.getElementById('exportBtn');
-        const newVideoBtn = document.getElementById('newVideoBtn');
-        
-        let videoFile = null;
-        let currentFilter = 'none';
-        let trimStartTime = 0;
-        let trimEndTime = 0;
-        let isPlaying = false;
-        let animationId = null;
-        
-        // Upload handling
-        uploadZone.addEventListener('click', () => videoInput.click());
-        
-        videoInput.addEventListener('change', (e) => {
-            const file = e.target.files[0];
-            if (file && file.type.startsWith('video/')) {
-                loadVideo(file);
-            }
-        });
-        
-        function loadVideo(file) {
-            videoFile = file;
-            const url = URL.createObjectURL(file);
-            videoPreview.src = url;
+
+        // Initialize
+        window.onload = function() {
+            updateCanvas();
+        };
+
+        // Tab Switching
+        function switchTab(tab) {
+            currentTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
             
-            videoPreview.onloadedmetadata = () => {
-                // Set canvas size to match video
-                canvas.width = videoPreview.videoWidth;
-                canvas.height = videoPreview.videoHeight;
+            event.target.classList.add('active');
+            document.getElementById(`${tab}-tab`).classList.add('active');
+        }
+
+        // Template Selection
+        function selectTemplate(template) {
+            document.querySelectorAll('.template-card').forEach(card => card.classList.remove('active'));
+            event.target.closest('.template-card').classList.add('active');
+            slides[currentSlideIndex].template = template;
+            updateCanvas();
+        }
+
+        // Font Selection
+        function selectFont(font) {
+            document.querySelectorAll('.font-option').forEach(option => option.classList.remove('active'));
+            event.target.classList.add('active');
+            slides[currentSlideIndex].font = font;
+            updateCanvas();
+        }
+
+        // Add Emoji
+        function addEmoji(emoji) {
+            const headlineInput = document.getElementById('headlineText');
+            headlineInput.value += ' ' + emoji;
+            updateCanvas();
+        }
+
+        // Format Change
+        function changeFormat(format) {
+            currentFormat = format;
+            document.querySelectorAll('.format-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            if (format === 'square') {
+                canvas.width = 1080;
+                canvas.height = 1080;
+            } else {
+                canvas.width = 1080;
+                canvas.height = 1920;
+            }
+
+            slides[currentSlideIndex].format = format;
+            updateCanvas();
+        }
+
+        // Update Canvas
+        function updateCanvas() {
+            const slide = slides[currentSlideIndex];
+            
+            slide.headline = document.getElementById('headlineText').value || 'Your Headline';
+            slide.body = document.getElementById('bodyText').value || 'Add your message...';
+            slide.bgColor = document.getElementById('bgColor').value;
+            slide.textColor = document.getElementById('textColor').value;
+            slide.headlineSize = parseInt(document.getElementById('headlineSize').value);
+            slide.bodySize = parseInt(document.getElementById('bodySize').value);
+
+            document.getElementById('headlineSizeValue').textContent = slide.headlineSize + 'px';
+            document.getElementById('bodySizeValue').textContent = slide.bodySize + 'px';
+
+            drawSlide(ctx, canvas, slide);
+
+            const thumbCanvas = document.getElementById(`slideCanvas${currentSlideIndex}`);
+            if (thumbCanvas) {
+                const thumbCtx = thumbCanvas.getContext('2d');
+                drawSlide(thumbCtx, thumbCanvas, slide);
+            }
+        }
+
+        // Draw Slide
+        function drawSlide(context, canvasEl, slide) {
+            const w = canvasEl.width;
+            const h = canvasEl.height;
+
+            context.clearRect(0, 0, w, h);
+
+            switch(slide.template) {
+                case 'minimal':
+                    drawMinimalTemplate(context, w, h, slide);
+                    break;
+                case 'bold':
+                    drawBoldTemplate(context, w, h, slide);
+                    break;
+                case 'gradient':
+                    drawGradientTemplate(context, w, h, slide);
+                    break;
+                case 'split':
+                    drawSplitTemplate(context, w, h, slide);
+                    break;
+            }
+        }
+
+        // Template Drawing Functions
+        function drawMinimalTemplate(ctx, w, h, slide) {
+            ctx.fillStyle = slide.bgColor;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.fillStyle = slide.textColor;
+            ctx.textAlign = 'center';
+            
+            ctx.font = `800 ${slide.headlineSize}px ${slide.font}`;
+            wrapText(ctx, slide.headline, w / 2, h / 2 - 100, w * 0.9, slide.headlineSize * 1.2);
+
+            ctx.font = `400 ${slide.bodySize}px Outfit`;
+            wrapText(ctx, slide.body, w / 2, h / 2 + 100, w * 0.85, slide.bodySize * 1.4);
+        }
+
+        function drawBoldTemplate(ctx, w, h, slide) {
+            const gradient = ctx.createLinearGradient(0, 0, w, h);
+            gradient.addColorStop(0, slide.bgColor);
+            gradient.addColorStop(1, adjustColor(slide.bgColor, -30));
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.beginPath();
+            ctx.arc(w * 0.2, h * 0.2, 200, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(w * 0.8, h * 0.8, 300, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = slide.textColor;
+            ctx.textAlign = 'center';
+            
+            ctx.font = `800 ${slide.headlineSize}px ${slide.font}`;
+            wrapText(ctx, slide.headline, w / 2, h / 2 - 100, w * 0.85, slide.headlineSize * 1.2);
+
+            ctx.font = `600 ${slide.bodySize}px Outfit`;
+            wrapText(ctx, slide.body, w / 2, h / 2 + 100, w * 0.8, slide.bodySize * 1.4);
+        }
+
+        function drawGradientTemplate(ctx, w, h, slide) {
+            const gradient = ctx.createLinearGradient(0, 0, w, h);
+            gradient.addColorStop(0, slide.bgColor);
+            gradient.addColorStop(0.5, adjustColor(slide.bgColor, 20));
+            gradient.addColorStop(1, adjustColor(slide.bgColor, -40));
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, w, h);
+
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.3)';
+            ctx.shadowBlur = 20;
+            ctx.shadowOffsetX = 0;
+            ctx.shadowOffsetY = 10;
+
+            ctx.fillStyle = slide.textColor;
+            ctx.textAlign = 'center';
+            
+            ctx.font = `800 ${slide.headlineSize}px ${slide.font}`;
+            wrapText(ctx, slide.headline, w / 2, h / 2 - 100, w * 0.9, slide.headlineSize * 1.2);
+
+            ctx.shadowBlur = 10;
+            ctx.font = `400 ${slide.bodySize}px Outfit`;
+            wrapText(ctx, slide.body, w / 2, h / 2 + 100, w * 0.85, slide.bodySize * 1.4);
+
+            ctx.shadowBlur = 0;
+        }
+
+        function drawSplitTemplate(ctx, w, h, slide) {
+            ctx.fillStyle = slide.bgColor;
+            ctx.fillRect(0, 0, w / 2, h);
+            
+            ctx.fillStyle = adjustColor(slide.bgColor, -30);
+            ctx.fillRect(w / 2, 0, w / 2, h);
+
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.beginPath();
+            ctx.moveTo(w * 0.4, 0);
+            ctx.lineTo(w * 0.6, 0);
+            ctx.lineTo(w * 0.6, h);
+            ctx.lineTo(w * 0.4, h);
+            ctx.fill();
+
+            ctx.fillStyle = slide.textColor;
+            ctx.textAlign = 'center';
+            
+            ctx.font = `800 ${slide.headlineSize}px ${slide.font}`;
+            wrapText(ctx, slide.headline, w / 2, h / 2 - 100, w * 0.85, slide.headlineSize * 1.2);
+
+            ctx.font = `400 ${slide.bodySize}px Outfit`;
+            wrapText(ctx, slide.body, w / 2, h / 2 + 100, w * 0.8, slide.bodySize * 1.4);
+        }
+
+        // Utility Functions
+        function wrapText(context, text, x, y, maxWidth, lineHeight) {
+            const words = text.split(' ');
+            let line = '';
+            let yPos = y;
+
+            for (let n = 0; n < words.length; n++) {
+                const testLine = line + words[n] + ' ';
+                const metrics = context.measureText(testLine);
+                const testWidth = metrics.width;
                 
-                // Initialize trim times
-                trimStartTime = 0;
-                trimEndTime = videoPreview.duration;
-                
-                // Show video container and controls
-                videoContainer.classList.add('active');
-                controls.style.display = 'block';
-                exportButtons.style.display = 'grid';
-                uploadZone.style.display = 'none';
-                
-                // Draw first frame
-                drawFrame();
-                updatePlayhead();
+                if (testWidth > maxWidth && n > 0) {
+                    context.fillText(line, x, yPos);
+                    line = words[n] + ' ';
+                    yPos += lineHeight;
+                } else {
+                    line = testLine;
+                }
+            }
+            context.fillText(line, x, yPos);
+        }
+
+        function adjustColor(color, amount) {
+            const num = parseInt(color.replace("#", ""), 16);
+            const r = Math.max(0, Math.min(255, (num >> 16) + amount));
+            const g = Math.max(0, Math.min(255, ((num >> 8) & 0x00FF) + amount));
+            const b = Math.max(0, Math.min(255, (num & 0x0000FF) + amount));
+            return "#" + ((r << 16) | (g << 8) | b).toString(16).padStart(6, '0');
+        }
+
+        // Slide Management
+        function addSlide() {
+            const newSlide = {
+                template: 'minimal',
+                headline: 'New Slide',
+                body: 'Add content...',
+                bgColor: '#FF006E',
+                textColor: '#ffffff',
+                font: 'Syne',
+                headlineSize: 72,
+                bodySize: 36,
+                format: currentFormat
             };
-        }
-        
-        // Drawing function
-        function drawFrame() {
-            ctx.drawImage(videoPreview, 0, 0, canvas.width, canvas.height);
-            applyFilter();
-        }
-        
-        // Filter application
-        function applyFilter() {
-            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-            const data = imageData.data;
+
+            slides.push(newSlide);
+            currentSlideIndex = slides.length - 1;
+
+            const previewContainer = document.getElementById('slidesPreview');
+            const addBtn = previewContainer.querySelector('.add-slide-btn');
             
-            switch(currentFilter) {
-                case 'grayscale':
-                    for (let i = 0; i < data.length; i += 4) {
-                        const avg = (data[i] + data[i + 1] + data[i + 2]) / 3;
-                        data[i] = data[i + 1] = data[i + 2] = avg;
-                    }
-                    break;
-                case 'sepia':
-                    for (let i = 0; i < data.length; i += 4) {
-                        const r = data[i], g = data[i + 1], b = data[i + 2];
-                        data[i] = Math.min(255, r * 0.393 + g * 0.769 + b * 0.189);
-                        data[i + 1] = Math.min(255, r * 0.349 + g * 0.686 + b * 0.168);
-                        data[i + 2] = Math.min(255, r * 0.272 + g * 0.534 + b * 0.131);
-                    }
-                    break;
-                case 'invert':
-                    for (let i = 0; i < data.length; i += 4) {
-                        data[i] = 255 - data[i];
-                        data[i + 1] = 255 - data[i + 1];
-                        data[i + 2] = 255 - data[i + 2];
-                    }
-                    break;
-                case 'contrast':
-                    const factor = 1.5;
-                    for (let i = 0; i < data.length; i += 4) {
-                        data[i] = Math.min(255, Math.max(0, factor * (data[i] - 128) + 128));
-                        data[i + 1] = Math.min(255, Math.max(0, factor * (data[i + 1] - 128) + 128));
-                        data[i + 2] = Math.min(255, Math.max(0, factor * (data[i + 2] - 128) + 128));
-                    }
-                    break;
-                case 'saturate':
-                    const saturation = 1.5;
-                    for (let i = 0; i < data.length; i += 4) {
-                        const gray = 0.2989 * data[i] + 0.5870 * data[i + 1] + 0.1140 * data[i + 2];
-                        data[i] = Math.min(255, Math.max(0, gray + saturation * (data[i] - gray)));
-                        data[i + 1] = Math.min(255, Math.max(0, gray + saturation * (data[i + 1] - gray)));
-                        data[i + 2] = Math.min(255, Math.max(0, gray + saturation * (data[i + 2] - gray)));
-                    }
-                    break;
+            const thumbDiv = document.createElement('div');
+            thumbDiv.className = 'slide-thumb';
+            thumbDiv.dataset.slide = currentSlideIndex;
+            thumbDiv.onclick = () => selectSlide(currentSlideIndex);
+            
+            const thumbCanvas = document.createElement('canvas');
+            thumbCanvas.id = `slideCanvas${currentSlideIndex}`;
+            thumbCanvas.width = 1080;
+            thumbCanvas.height = currentFormat === 'square' ? 1080 : 1920;
+            
+            const numberDiv = document.createElement('div');
+            numberDiv.className = 'slide-number';
+            numberDiv.textContent = slides.length;
+            
+            const deleteBtn = document.createElement('button');
+            deleteBtn.className = 'delete-btn';
+            deleteBtn.textContent = '×';
+            deleteBtn.onclick = (e) => deleteSlide(currentSlideIndex, e);
+            
+            thumbDiv.appendChild(thumbCanvas);
+            thumbDiv.appendChild(numberDiv);
+            thumbDiv.appendChild(deleteBtn);
+            previewContainer.insertBefore(thumbDiv, addBtn);
+
+            document.getElementById('slideCount').textContent = slides.length;
+            selectSlide(currentSlideIndex);
+        }
+
+        function selectSlide(index) {
+            currentSlideIndex = index;
+            const slide = slides[index];
+
+            document.querySelectorAll('.slide-thumb').forEach(thumb => thumb.classList.remove('active'));
+            const selectedThumb = document.querySelector(`[data-slide="${index}"]`);
+            if (selectedThumb) selectedThumb.classList.add('active');
+
+            document.getElementById('headlineText').value = slide.headline;
+            document.getElementById('bodyText').value = slide.body;
+            document.getElementById('bgColor').value = slide.bgColor;
+            document.getElementById('textColor').value = slide.textColor;
+            document.getElementById('headlineSize').value = slide.headlineSize;
+            document.getElementById('bodySize').value = slide.bodySize;
+
+            document.querySelectorAll('.template-card').forEach(card => card.classList.remove('active'));
+            const templateCard = document.querySelector(`[data-template="${slide.template}"]`);
+            if (templateCard) templateCard.classList.add('active');
+
+            document.querySelectorAll('.font-option').forEach(option => option.classList.remove('active'));
+            const fontOption = document.querySelector(`[data-font="${slide.font}"]`);
+            if (fontOption) fontOption.classList.add('active');
+
+            updateCanvas();
+        }
+
+        function deleteSlide(index, event) {
+            event.stopPropagation();
+            
+            if (slides.length === 1) {
+                alert('Cannot delete the last slide!');
+                return;
             }
-            
-            ctx.putImageData(imageData, 0, 0);
-        }
-        
-        // Timeline handling
-        let isDragging = false;
-        let dragTarget = null;
-        
-        trimStart.addEventListener('mousedown', (e) => startDrag(e, 'start'));
-        trimStart.addEventListener('touchstart', (e) => startDrag(e, 'start'));
-        trimEnd.addEventListener('mousedown', (e) => startDrag(e, 'end'));
-        trimEnd.addEventListener('touchstart', (e) => startDrag(e, 'end'));
-        
-        function startDrag(e, target) {
-            e.preventDefault();
-            isDragging = true;
-            dragTarget = target;
-        }
-        
-        document.addEventListener('mousemove', handleDrag);
-        document.addEventListener('touchmove', handleDrag);
-        document.addEventListener('mouseup', stopDrag);
-        document.addEventListener('touchend', stopDrag);
-        
-        function handleDrag(e) {
-            if (!isDragging) return;
-            
-            const rect = timeline.getBoundingClientRect();
-            const x = (e.touches ? e.touches[0].clientX : e.clientX) - rect.left;
-            const percentage = Math.max(0, Math.min(1, x / rect.width));
-            const time = percentage * videoPreview.duration;
-            
-            if (dragTarget === 'start') {
-                trimStartTime = Math.min(time, trimEndTime - 0.5);
-                trimStart.style.left = (trimStartTime / videoPreview.duration * 100) + '%';
-            } else {
-                trimEndTime = Math.max(time, trimStartTime + 0.5);
-                trimEnd.style.right = (100 - (trimEndTime / videoPreview.duration * 100)) + '%';
-            }
-        }
-        
-        function stopDrag() {
-            isDragging = false;
-            dragTarget = null;
-        }
-        
-        // Play/Pause
-        playPauseBtn.addEventListener('click', () => {
-            if (isPlaying) {
-                pauseVideo();
-            } else {
-                playVideo();
-            }
-        });
-        
-        function playVideo() {
-            isPlaying = true;
-            playPauseBtn.innerHTML = '⏸️ Pause';
-            videoPreview.currentTime = trimStartTime;
-            videoPreview.play();
-            animate();
-        }
-        
-        function pauseVideo() {
-            isPlaying = false;
-            playPauseBtn.innerHTML = '▶️ Play';
-            videoPreview.pause();
-            if (animationId) {
-                cancelAnimationFrame(animationId);
-            }
-        }
-        
-        function animate() {
-            if (!isPlaying) return;
-            
-            drawFrame();
-            updatePlayhead();
-            
-            if (videoPreview.currentTime >= trimEndTime) {
-                videoPreview.currentTime = trimStartTime;
-            }
-            
-            animationId = requestAnimationFrame(animate);
-        }
-        
-        function updatePlayhead() {
-            const progress = (videoPreview.currentTime / videoPreview.duration) * 100;
-            playhead.style.left = progress + '%';
-        }
-        
-        videoPreview.addEventListener('timeupdate', () => {
-            if (isPlaying) {
-                updatePlayhead();
-            }
-        });
-        
-        // Reset button
-        resetBtn.addEventListener('click', () => {
-            trimStartTime = 0;
-            trimEndTime = videoPreview.duration;
-            trimStart.style.left = '0%';
-            trimEnd.style.right = '0%';
-            videoPreview.currentTime = 0;
-            pauseVideo();
-            drawFrame();
-            updatePlayhead();
-        });
-        
-        // Text overlay
-        textInput.addEventListener('input', updateTextOverlay);
-        textSize.addEventListener('input', () => {
-            textSizeValue.textContent = textSize.value + 'px';
-            updateTextOverlay();
-        });
-        
-        function updateTextOverlay() {
-            const text = textInput.value;
-            const size = textSize.value;
-            
-            if (text) {
-                textOverlay.textContent = text;
-                textOverlay.style.fontSize = size + 'px';
-                textOverlay.style.display = 'block';
-                textOverlay.style.top = '50%';
-                textOverlay.style.left = '50%';
-                textOverlay.style.transform = 'translate(-50%, -50%)';
-                textOverlay.style.width = '90%';
-            } else {
-                textOverlay.style.display = 'none';
-            }
-        }
-        
-        // Speed control
-        speedControl.addEventListener('input', () => {
-            const speed = parseFloat(speedControl.value);
-            speedValue.textContent = speed.toFixed(1) + 'x';
-            videoPreview.playbackRate = speed;
-        });
-        
-        // Filter buttons
-        filterBtns.forEach(btn => {
-            btn.addEventListener('click', () => {
-                filterBtns.forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                currentFilter = btn.dataset.filter;
-                drawFrame();
-            });
-        });
-        
-        // Export video
-        exportBtn.addEventListener('click', async () => {
-            loading.classList.add('active');
-            exportBtn.disabled = true;
-            
-            try {
-                // Create a temporary canvas for export
-                const exportCanvas = document.createElement('canvas');
-                exportCanvas.width = canvas.width;
-                exportCanvas.height = canvas.height;
-                const exportCtx = exportCanvas.getContext('2d');
+
+            if (confirm('Delete this slide?')) {
+                slides.splice(index, 1);
                 
-                // Prepare video for export
-                const stream = exportCanvas.captureStream(30);
-                const mediaRecorder = new MediaRecorder(stream, {
-                    mimeType: 'video/webm;codecs=vp9',
-                    videoBitsPerSecond: 5000000
+                const thumbToRemove = document.querySelector(`[data-slide="${index}"]`);
+                if (thumbToRemove) thumbToRemove.remove();
+                
+                document.querySelectorAll('.slide-thumb').forEach((thumb, i) => {
+                    thumb.dataset.slide = i;
+                    const number = thumb.querySelector('.slide-number');
+                    if (number) number.textContent = i + 1;
+                    const canvas = thumb.querySelector('canvas');
+                    if (canvas) canvas.id = `slideCanvas${i}`;
+                    const deleteBtn = thumb.querySelector('.delete-btn');
+                    if (deleteBtn) deleteBtn.onclick = (e) => deleteSlide(i, e);
+                    thumb.onclick = () => selectSlide(i);
                 });
-                
-                const chunks = [];
-                mediaRecorder.ondataavailable = (e) => chunks.push(e.data);
-                mediaRecorder.onstop = () => {
-                    const blob = new Blob(chunks, { type: 'video/webm' });
-                    const url = URL.createObjectURL(blob);
-                    const a = document.createElement('a');
-                    a.href = url;
-                    a.download = 'tikclip-edited-' + Date.now() + '.webm';
-                    a.click();
-                    
-                    loading.classList.remove('active');
-                    exportBtn.disabled = false;
-                };
-                
-                mediaRecorder.start();
-                
-                // Record the trimmed portion
-                videoPreview.currentTime = trimStartTime;
-                videoPreview.playbackRate = 1;
-                
-                const recordFrame = () => {
-                    if (videoPreview.currentTime >= trimEndTime) {
-                        mediaRecorder.stop();
-                        return;
-                    }
-                    
-                    exportCtx.drawImage(videoPreview, 0, 0, exportCanvas.width, exportCanvas.height);
-                    
-                    // Apply filter to export
-                    const imageData = exportCtx.getImageData(0, 0, exportCanvas.width, exportCanvas.height);
-                    const data = imageData.data;
-                    
-                    // Apply the same filter logic
-                    switch(currentFilter) {
-                        case 'grayscale':
-                            for (let i = 0; i < data.length; i += 4) {
-                                const avg = (data[i] + data[i + 1] + data[i + 2]) / 3;
-                                data[i] = data[i + 1] = data[i + 2] = avg;
-                            }
-                            break;
-                        case 'sepia':
-                            for (let i = 0; i < data.length; i += 4) {
-                                const r = data[i], g = data[i + 1], b = data[i + 2];
-                                data[i] = Math.min(255, r * 0.393 + g * 0.769 + b * 0.189);
-                                data[i + 1] = Math.min(255, r * 0.349 + g * 0.686 + b * 0.168);
-                                data[i + 2] = Math.min(255, r * 0.272 + g * 0.534 + b * 0.131);
-                            }
-                            break;
-                        case 'invert':
-                            for (let i = 0; i < data.length; i += 4) {
-                                data[i] = 255 - data[i];
-                                data[i + 1] = 255 - data[i + 1];
-                                data[i + 2] = 255 - data[i + 2];
-                            }
-                            break;
-                        case 'contrast':
-                            const factor = 1.5;
-                            for (let i = 0; i < data.length; i += 4) {
-                                data[i] = Math.min(255, Math.max(0, factor * (data[i] - 128) + 128));
-                                data[i + 1] = Math.min(255, Math.max(0, factor * (data[i + 1] - 128) + 128));
-                                data[i + 2] = Math.min(255, Math.max(0, factor * (data[i + 2] - 128) + 128));
-                            }
-                            break;
-                        case 'saturate':
-                            const saturation = 1.5;
-                            for (let i = 0; i < data.length; i += 4) {
-                                const gray = 0.2989 * data[i] + 0.5870 * data[i + 1] + 0.1140 * data[i + 2];
-                                data[i] = Math.min(255, Math.max(0, gray + saturation * (data[i] - gray)));
-                                data[i + 1] = Math.min(255, Math.max(0, gray + saturation * (data[i + 1] - gray)));
-                                data[i + 2] = Math.min(255, Math.max(0, gray + saturation * (data[i + 2] - gray)));
-                            }
-                            break;
-                    }
-                    
-                    exportCtx.putImageData(imageData, 0, 0);
-                    
-                    requestAnimationFrame(recordFrame);
-                };
-                
-                videoPreview.play();
-                recordFrame();
-                
-            } catch (error) {
-                alert('Export failed. Please try again.');
-                loading.classList.remove('active');
-                exportBtn.disabled = false;
+
+                currentSlideIndex = Math.max(0, index - 1);
+                document.getElementById('slideCount').textContent = slides.length;
+                selectSlide(currentSlideIndex);
             }
-        });
-        
-        // New video button
-        newVideoBtn.addEventListener('click', () => {
-            location.reload();
-        });
+        }
+
+        // Export Functions
+        function exportCurrentSlide() {
+            const link = document.createElement('a');
+            link.download = `carousel-slide-${currentSlideIndex + 1}.png`;
+            link.href = canvas.toDataURL('image/png', 1.0);
+            link.click();
+        }
+
+        async function exportAllSlides() {
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.classList.add('active');
+
+            await new Promise(resolve => setTimeout(resolve, 100));
+
+            for (let i = 0; i < slides.length; i++) {
+                const thumbCanvas = document.getElementById(`slideCanvas${i}`);
+                const link = document.createElement('a');
+                link.download = `carousel-slide-${i + 1}.png`;
+                link.href = thumbCanvas.toDataURL('image/png', 1.0);
+                link.click();
+                
+                await new Promise(resolve => setTimeout(resolve, 300));
+            }
+
+            overlay.classList.remove('active');
+        }
+
+        function resetAll() {
+            if (confirm('Reset everything?')) {
+                location.reload();
+            }
+        }
+
+        // Caption Generator
+        function generateCaption() {
+            const topic = document.getElementById('captionTopic').value;
+            const style = document.getElementById('captionStyle').value;
+            
+            if (!topic) {
+                alert('Please enter a topic!');
+                return;
+            }
+
+            const captions = {
+                hook: `${topic} hits different when you understand the psychology 🧠\n\nMost women miss this... but here's what's actually happening:\n\n[Explain the insight]\n\nI break down the full science in my guide 👉 link in bio\n\nWhich part surprised you most? 👇`,
+                story: `Story time: I used to struggle with ${topic}...\n\nThen I learned this one thing that changed everything.\n\nNow? [Transformation result]\n\nHere's what I did:\n\n[Quick tip]\n\nFull method in bio if you want to try it 💕`,
+                question: `Real talk: Have you ever wondered about ${topic}?\n\nThe answer might surprise you 👀\n\nMost people think [common belief]...\n\nBut psychology shows [truth]\n\nWant the full breakdown? Link in bio 🔗`,
+                list: `3 things about ${topic} nobody talks about:\n\n1️⃣ [Point one]\n2️⃣ [Point two]\n3️⃣ [Point three]\n\nWhich one hit different for you?\n\nI have 47 more in my guide (link in bio) 💎`,
+                controversial: `Unpopular opinion about ${topic}:\n\n[Controversial take]\n\nI know this sounds crazy but hear me out...\n\n[Explanation]\n\nAgree or disagree? Comment below 👇\n\nFull breakdown in bio`
+            };
+
+            const output = document.getElementById('captionOutput');
+            output.textContent = captions[style];
+            output.style.display = 'block';
+            document.getElementById('copyCaptionBtn').style.display = 'block';
+        }
+
+        function copyCaption() {
+            const caption = document.getElementById('captionOutput').textContent;
+            navigator.clipboard.writeText(caption);
+            
+            const btn = document.getElementById('copyCaptionBtn');
+            btn.textContent = '✅ Copied!';
+            btn.classList.add('copied');
+            
+            setTimeout(() => {
+                btn.textContent = '📋 Copy Caption';
+                btn.classList.remove('copied');
+            }, 2000);
+        }
+
+        // Hashtag Generator
+        function toggleHashtagCategory(category) {
+            const tag = event.target;
+            tag.classList.toggle('active');
+            
+            if (selectedHashtagCategories.includes(category)) {
+                selectedHashtagCategories = selectedHashtagCategories.filter(c => c !== category);
+            } else {
+                selectedHashtagCategories.push(category);
+            }
+        }
+
+        function generateHashtags() {
+            const hashtagSets = {
+                relationship: '#RelationshipAdvice #RelationshipTips #RelationshipGoals #HealthyRelationship #RelationshipPsychology #ModernDating',
+                dating: '#DatingAdvice #DatingTips #DatingCoach #DatingPsychology #DatingHelp #ModernDating',
+                psychology: '#MalePsychology #RelationshipPsychology #DatingPsychology #PsychologyFacts #UnderstandingMen',
+                feminine: '#FeminineEnergy #HighValueWoman #DivineFeminine #FeminineEnergyTips #SelfLove',
+                viral: '#FYP #ForYou #Viral #Trending #RelationshipTok #DatingTok'
+            };
+
+            let hashtags = [];
+            selectedHashtagCategories.forEach(cat => {
+                if (hashtagSets[cat]) {
+                    hashtags.push(hashtagSets[cat]);
+                }
+            });
+
+            const output = document.getElementById('hashtagOutput');
+            output.textContent = hashtags.join(' ');
+            document.getElementById('copyHashtagBtn').style.display = 'block';
+        }
+
+        function copyHashtags() {
+            const hashtags = document.getElementById('hashtagOutput').textContent;
+            navigator.clipboard.writeText(hashtags);
+            
+            const btn = document.getElementById('copyHashtagBtn');
+            btn.textContent = '✅ Copied!';
+            btn.classList.add('copied');
+            
+            setTimeout(() => {
+                btn.textContent = '📋 Copy Hashtags';
+                btn.classList.remove('copied');
+            }, 2000);
+        }
+
+        // Content Ideas
+        function useIdea(title, content) {
+            switchTab('carousel');
+            document.querySelector('[onclick="switchTab(\'carousel\')"]').click();
+            
+            setTimeout(() => {
+                document.getElementById('headlineText').value = title;
+                document.getElementById('bodyText').value = content;
+                updateCanvas();
+            }, 100);
+        }
     </script>
 </body>
 </html>
